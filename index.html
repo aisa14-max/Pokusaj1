@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>NordicForms</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@500;600;700&display=swap"
+rel="stylesheet"
+/>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --bg: #f4f2ef;
+  --section: #efedeb;
+  --section-light: #f7f6f4;
+  --text: #151515;
+  --muted: #8a847c;
+  --line: #e5dfd8;
+  --accent: #c79a67;
+  --accent-dark: #b07f48;
+  --card: #faf8f5;
+  --shadow: 0 10px 24px rgba(0,0,0,0.04);
+  --radius: 18px;
+}
+
+body {
+  font-family: "Inter", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+img {
+  width: 100%;
+  display: block;
+}
+
+.container {
+  width: min(1180px, calc(100% - 48px));
+  margin: 0 auto;
+}
+
+.navbar {
+  height: 82px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.brand-mark {
+  font-size: 15px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 34px;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #6f6a64;
+}
+
+.login-btn {
+  padding: 10px 26px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: #fff;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.login-btn:hover {
+  background: var(--accent);
+  color: white;
+  border-color: var(--accent);
+}
+
+.hero {
+  padding: 58px 0 84px;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  align-items: center;
+}
+
+.eyebrow {
+  font-size: 10px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 16px;
+}
+
+h1 {
+  font-family: "Playfair Display", serif;
+  font-size: 72px;
+  line-height: 0.94;
+  letter-spacing: -0.03em;
+  margin-bottom: 22px;
+  max-width: 540px;
+}
+
+h1 em {
+  font-style: italic;
+  font-weight: 500;
+}
+
+.hero-text p {
+  max-width: 470px;
+  color: var(--muted);
+  font-size: 16px;
+  margin-bottom: 28px;
+}
+
+.generate-btn {
+  display: inline-block;
+  background: #111;
+  color: #fff;
+  padding: 16px 34px;
+  border-radius: 999px;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  box-shadow: 0 12px 18px rgba(0,0,0,0.14);
+  transition: 0.2s;
+}
+
+.generate-btn:hover {
+  background: var(--accent);
+}
+
+.hero-image-wrap {
+  background: #fbfaf8;
+  padding: 14px;
+  border-radius: 22px;
+  box-shadow: var(--shadow);
+}
+
+.hero-image {
+  height: 500px;
+  object-fit: cover;
+  border-radius: 16px;
+}
+
+.process {
+  background: var(--section-light);
+  padding: 92px 0;
+}
+
+.section-title {
+  font-family: "Playfair Display", serif;
+  font-size: 50px;
+  margin-bottom: 12px;
+}
+
+.section-subtitle {
+  color: var(--muted);
+  font-size: 16px;
+  margin-bottom: 46px;
+  max-width: 650px;
+}
+
+.process-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+
+.process-card img {
+  height: 210px;
+  object-fit: cover;
+  border-radius: 18px;
+  margin-bottom: 18px;
+  box-shadow: var(--shadow);
+}
+
+.process-card h3 {
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+
+.process-card p {
+  color: var(--muted);
+  font-size: 14px;
+  max-width: 340px;
+}
+
+.features {
+  background: var(--section);
+  padding: 92px 0 110px;
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+
+.feature-card {
+  background: rgba(255,255,255,0.6);
+  border: 1px solid #e4ddd5;
+  border-radius: 18px;
+  padding: 30px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+}
+
+.feature-icon {
+  font-size: 24px;
+  margin-bottom: 14px;
+}
+
+.feature-card h4 {
+  font-family: "Playfair Display", serif;
+  font-size: 22px;
+  margin-bottom: 14px;
+}
+
+.feature-card p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+@media (max-width: 980px) {
+  .hero-grid,
+  .process-grid,
+  .features-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .nav-links {
+    display: none;
+  }
+
+  h1 {
+    font-size: 48px;
+  }
+
+  .hero-image {
+    height: 360px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header class="container navbar">
+  <div class="brand">
+    <span class="brand-mark">◌</span>
+    <span>NordicForms</span>
+  </div>
+
+  <nav class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="app/app.html">Generator</a>
+  </nav>
+
+  <a href="login.html" class="login-btn">LOGIN / SIGN IN</a>
+</header>
+
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="hero-text">
+      <div class="eyebrow">Crafted Precision</div>
+      <h1>Design Your <em>Ideal</em> Dining Table</h1>
+      <p>
+        Experience the intersection of traditional Scandinavian craftsmanship
+        and parametric design. Create a custom piece that fits your space perfectly.
+      </p>
+      <a href="app/app.html" class="generate-btn">Generate Your Own Design</a>
+    </div>
+
+    <div class="hero-image-wrap">
+      <img
+        class="hero-image"
+        src="https://i.pinimg.com/736x/7d/2e/63/7d2e63de944fffd4383cfff4b706dcf1.jpg"
+        alt="Scandinavian dining table"
+      />
+    </div>
+  </div>
+</section>
+
+<section class="process">
+  <div class="container">
+    <h2 class="section-title">The Parametric Process</h2>
+    <p class="section-subtitle">
+      Our tool combines algorithmic precision with organic materials.
+    </p>
+
+    <div class="process-grid">
+      <div class="process-card">
+        <img src="https://i.pinimg.com/736x/35/4b/c5/354bc5639cd3b673576bd600e01c9075.jpg" alt="Material selection">
+        <h3>Material Selection</h3>
+        <p>Choose from sustainably sourced ash, oak, or walnut for a foundation that lasts generations.</p>
+      </div>
+
+      <div class="process-card">
+        <img src="https://i.pinimg.com/1200x/9d/71/9d/9d719d400ac77a811c2a4f8a91fef564.jpg" alt="Proportional scaling">
+        <h3>Proportional Scaling</h3>
+        <p>Adjust length and width while our algorithm maintains structural and visual harmony.</p>
+      </div>
+
+      <div class="process-card">
+        <img src="https://i.pinimg.com/1200x/3b/ed/f2/3bedf2fbcb7aea24e6027bafb68b72d4.jpg" alt="Digital joinery">
+        <h3>Digital Joinery</h3>
+        <p>Precise interlocking joints designed for durability and seamless tool-free assembly.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="features">
+  <div class="container features-grid">
+    <div class="feature-card">
+      <div class="feature-icon">🛠</div>
+      <h4>Handcrafted in Sweden</h4>
+      <p>Every table is hand-finished by master artisans in our Malmö workshop.</p>
+    </div>
+
+    <div class="feature-card">
+      <div class="feature-icon">🍃</div>
+      <h4>Sustainably Sourced</h4>
+      <p>FSC-certified timber harvested from responsibly managed Nordic forests.</p>
+    </div>
+
+    <div class="feature-card">
+      <div class="feature-icon">🌍</div>
+      <h4>Global Shipping</h4>
+      <p>White-glove delivery and assembly service to your dining room worldwide.</p>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>
